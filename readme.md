@@ -1,153 +1,97 @@
-# AI-powered Creator Commerce Operating System
 
-**Live Website:** https://tinymillion.com
+# TinyMillion — Multi-Seller Commerce Platform
 
-**Founder/CEO:** Aryan Sharma (Aryan)
- 
+**TinyMillion** is a multi-seller commerce platform focused on helping independent sellers and creators establish their own online storefronts while managing products and orders through a dedicated seller workspace.
 
-**Tagline:** *For the One in a Million*
+- **Marketplace:** https://tinymillion.com
+- **Seller Cockpit:** https://cockpit.tinymillion.com
+- **Global Admin:** https://admin.tinymillion.com
+- **Founder:** Aryan Sharma
+- **Project:** 2024–Present
 
-## Platform Access
+> This repository is a public product and architecture overview. The main application codebase is maintained separately and is not published in this repository.
 
-- **Main Website:** https://tinymillion.com
-- **Global Admin Panel:** https://admin.tinymillion.com
-- **Seller Dashboard (Mini Admin):** https://miniadmin.tinymillion.com
+## Product Overview
 
-## Product Demo & Presentation
+TinyMillion brings marketplace discovery and seller-owned storefront experiences together in one platform.
 
--**Overview Video**: [Watch Video Part1](https://drive.google.com/file/d/19z9-azITZ6R7xCluFJ8kzxJZXs49xxT_/view?usp=sharing)
+| Product surface | Purpose |
+| --- | --- |
+| Customer marketplace | Discover products and seller storefronts |
+| Seller Cockpit | Manage seller-side commerce workflows |
+| Global Admin | Platform-level administration and governance |
 
--**Overview Video**: [Watch Video Part2](https://drive.google.com/file/d/1zgYv2qLvP8q6n1mFJj9MYmUbBHWgPnJa/view?usp=sharing)
+## Product Areas
 
--**Pitch Deck (Editable)**: [View Presentation](https://docs.google.com/presentation/d/1xXKsMNYqWwe_Xvpsiq6yFUBi74CBDrqq/edit?usp=drivesdk)
+- **Storefronts:** Individual store identities for sellers.
+- **Catalog management:** Product creation and management workflows.
+- **Order operations:** Seller-facing order management.
+- **Seller onboarding:** Seller identity and onboarding workflows.
+- **Platform governance:** Centralized administration and role-based access.
+- **Media handling:** Product and store media management.
+- **Commerce integrations:** Integration points for payment and other external services.
 
--**Pitch Deck (Downloadable)**: [Download PDF](https://drive.google.com/file/d/10tfDzUABNJHN0mJcHDnQBzvzHUrpkVgl/view?usp=drivesdk)
-# Overview
+Feature availability can evolve as the product is developed. This overview does not claim every roadmap item is currently enabled for every account.
 
-TinyMillion is a multi-store e-commerce platform designed to empower individual sellers, creators, and influencers to launch and scale their own online stores without technical complexity.
+## High-Level Architecture
 
-Unlike traditional marketplaces where sellers depend heavily on third-party tools and opaque systems, TinyMillion provides a transparent, creator-first ecosystem with dedicated mini-stores, seller dashboards, and centralized platform governance.
+```mermaid
+flowchart TD
+    C[Customers] --> M[Marketplace]
+    S[Sellers] --> SC[Seller Cockpit]
+    A[Platform Admins] --> GA[Global Admin]
+    M --> API[Node.js / Express APIs]
+    SC --> API
+    GA --> API
+    API --> DB[(MongoDB)]
+    API --> EXT[External Services]
+    EXT --> PAY[Payment Services]
+    EXT --> MEDIA[Cloud Media Storage]
+```
 
-The platform is built as a real, live startup product, currently in production, with a focus on scalability, security, and long-term growth for sellers.
+## Technology Stack
 
-# Problem Statement
+| Layer | Technologies |
+| --- | --- |
+| Frontend | React, Vite, JavaScript, HTML, CSS |
+| Backend | Node.js, Express.js, REST APIs |
+| Database | MongoDB |
+| Media | Cloudinary |
+| Engineering tools | Git, GitHub |
 
-Small sellers and creators face multiple challenges on existing e-commerce platforms:
+## Engineering Focus
 
-Lack of brand ownership and identity
+- Separating customer, seller, and administrator workflows.
+- Authentication, session handling, and role-based permissions.
+- API design and validation across product and order workflows.
+- Managing seller-specific data and access boundaries.
+- Integrating external services through backend interfaces.
+- Testing, review, and maintenance of a growing codebase.
 
-Dependency on expensive third-party tools for marketing and analytics
+## Demo & Project Materials
 
-Limited transparency in traffic and performance
+- [Product overview — Part 1](https://drive.google.com/file/d/19z9-azITZ6R7xCluFJ8kzxJZXs49xxT_/view?usp=sharing)
+- [Product overview — Part 2](https://drive.google.com/file/d/1zgYv2qLvP8q6n1mFJj9MYmUbBHWgPnJa/view?usp=sharing)
+- [Pitch deck — editable](https://docs.google.com/presentation/d/1xXKsMNYqWwe_Xvpsiq6yFUBi74CBDrqq/edit?usp=drivesdk)
+- [Pitch deck — PDF](https://drive.google.com/file/d/10tfDzUABNJHN0mJcHDnQBzvzHUrpkVgl/view?usp=drivesdk)
 
-Complex technical setup and onboarding
+## Roadmap
 
-High competition without personalized growth support
+- Advanced seller analytics and growth insights.
+- Creator and influencer storefront workflows.
+- AI-assisted product recommendations and size guidance.
+- Further automation across seller operations.
 
-💡 Solution – What TinyMillion Offers
+Roadmap items are exploratory and should not be interpreted as shipped features.
 
-TinyMillion solves these problems by providing:
+## About the Founder
 
-Individual mini-stores for each seller/creator
+**Aryan Sharma** is the founder of TinyMillion and works on its product direction and full-stack development.
 
-Dedicated mini-admin dashboards for product and order management
+- [GitHub](https://github.com/aryansharma-dev)
+- [LinkedIn](https://linkedin.com/in/aryan-shxrma)
+- [TinyMillion](https://tinymillion.com)
 
-A centralized global admin for platform control and governance
-
-Transparent growth-oriented infrastructure focused on seller success
-
-The platform bridges the gap between marketplace convenience and brand ownership.
-
-✨ Key Features
-
-Multi-store architecture with unique store identity
-
-Seller mini-admin dashboards
-
-Centralized global admin panel
-
-Product, order, and seller management
-
-Secure authentication and role-based access
-
-Payment integration with prepaid order focus
-
-Media management using cloud storage
-
-Scalable backend APIs for future AI modules
-
-🧠 High-Level Architecture
-Users / Customers
-        |
-   Frontend (React / Vite)
-        |
-   Backend APIs (Node.js / Express)
-        |
-   Database (MongoDB)
-        |
-External Services:
-- Payment Gateway (Razorpay / Stripe)
-- Media Storage (Cloudinary)
-
-
-The architecture is designed to support scalability, modular expansion, and secure separation of concerns.
-
-🛠️ Tech Stack
-
-Frontend:
-
-React
-
-Vite
-
-HTML, CSS, JavaScript
-
-Backend:
-
-Node.js
-
-Express.js
-
-Database:
-
-MongoDB
-
-Cloud & Tools:
-
-Cloudinary (media storage)
-
-Git & GitHub
-
-REST APIs
-
-# Security & Best Practices
-
-Private codebase (not publicly exposed)
-
-Environment-based configuration for sensitive credentials
-
-Role-based access control (admin / seller / user)
-
-Secure API communication
-
-Business-grade separation of production data
-
-🚀 Current Status
-
-Live and operational
-
-Actively evolving with new features
-
-Built and managed as a real startup platform
-
-Designed for long-term scalability and AI-driven enhancements
-
-# Future Roadmap (High-Level)
-
-AI-based size prediction and recommendations
-
-Advanced seller analytics
-
-Influencer-driven storefronts
+*TinyMillion — building commerce infrastructure for independent sellers and creators.*
 
 Automated payouts and growth insights
